@@ -3,8 +3,10 @@ from typing import Literal
 from fastapi import FastAPI, status
 from pydantic import BaseModel
 
-app = FastAPI(title="Kairo API", version="0.0.1")
+from app.core.config import Settings
 
+settings = Settings()
+app = FastAPI(title=settings.app_name, version=settings.app_version, debug=settings.debug)
 
 class HealthResponse(BaseModel):
     status: Literal["ok"]
