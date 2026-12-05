@@ -6,7 +6,10 @@ from pydantic import BaseModel
 from app.core.config import Settings
 
 settings = Settings()
-app = FastAPI(title=settings.app_name, version=settings.app_version, debug=settings.debug)
+app = FastAPI(
+    title=settings.app_name, version=settings.app_version, debug=settings.debug
+)
+
 
 class HealthResponse(BaseModel):
     status: Literal["ok"]
