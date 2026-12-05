@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import FastAPI, status
 from pydantic import BaseModel
 
@@ -5,7 +7,7 @@ app = FastAPI(title="Kairo API", version="0.0.1")
 
 
 class HealthResponse(BaseModel):
-    status: str = "ok"
+    status: Literal["ok"]
 
 
 # Health check endpoint
