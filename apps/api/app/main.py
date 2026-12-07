@@ -1,21 +1,23 @@
-from typing import Literal
 
-from fastapi import FastAPI, status
-from pydantic import BaseModel
+from fastapi import FastAPI
 
 from app.core.config import Settings
+from app.core.lifespan import lifespan
+from app.routes.health import router as health_router
 
 settings = Settings()
 app = FastAPI(
-    title=settings.app_name, version=settings.app_version, debug=settings.debug
+    title=settings.app_name,
+    version=settings.app_version,
+    debug=settings.debug,
+    lifespan=lifespan,
 )
+app.state.settings = settings  # Store settings in the app state for global access
 
 
-class HealthResponse(BaseModel):
-    status: Literal["ok"]
+app.include_router(health_router) # Include the health check router
 
 
-# Health check endpoint
-@app.get("/health", response_model=HealthResponse, status_code=status.HTTP_200_OK)
-def health_check() -> HealthResponse:
-    return HealthResponse(status="ok")
+
+
+

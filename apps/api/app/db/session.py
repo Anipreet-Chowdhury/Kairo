@@ -1,6 +1,7 @@
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
+
 def build_session_factory(engine: Engine) -> sessionmaker[Session]:
     """
     Build a SQLAlchemy session using the provided engine.
@@ -11,5 +12,7 @@ def build_session_factory(engine: Engine) -> sessionmaker[Session]:
     Returns:
         sessionmaker[Session]: A SQLAlchemy session factory.
     """
-    session_factory = sessionmaker(bind=engine, autocommit=False, autoflush=False, expire_on_commit=False)
+    session_factory = sessionmaker(
+        bind=engine, autocommit=False, autoflush=False, expire_on_commit=False
+    )
     return session_factory

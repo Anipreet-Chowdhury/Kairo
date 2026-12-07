@@ -18,6 +18,8 @@ def build_engine(settings: Settings) -> Engine:
         raise ValueError("Database URL is not set in the settings.")
 
     database_url = settings.database_url.get_secret_value()
-    engine = create_engine(database_url, pool_pre_ping=True, pool_size=3, max_overflow=2, pool_timeout=10)
+    engine = create_engine(
+        database_url, pool_pre_ping=True, pool_size=3, max_overflow=2, pool_timeout=10
+    )
 
     return engine
