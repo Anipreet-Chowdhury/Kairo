@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI
 
 from app.core.config import Settings
@@ -15,9 +14,4 @@ app = FastAPI(
 app.state.settings = settings  # Store settings in the app state for global access
 
 
-app.include_router(health_router) # Include the health check router
-
-
-
-
-
+app.include_router(health_router)  # Include the health check router

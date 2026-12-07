@@ -8,10 +8,14 @@ from sqlalchemy.orm import Session
 
 from app.db.dependencies import get_db
 
-router = APIRouter(tags=["Health"], prefix="/health")  # Prefix for all health check endpoints
+router = APIRouter(
+    tags=["Health"], prefix="/health"
+)  # Prefix for all health check endpoints
+
 
 class HealthResponse(BaseModel):
     status: Literal["ok"]
+
 
 @router.get("", response_model=HealthResponse, status_code=status.HTTP_200_OK)
 async def health_check() -> HealthResponse:
@@ -46,10 +50,5 @@ def health_check_db(db: Annotated[Session, Depends(get_db)]) -> HealthResponse:
         # If there's an error, raise an HTTPException with a 503 status code
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Database connection is unavailable"
+            detail="Database connection is unavailable",
         ) from e
-
-
-
-
-
