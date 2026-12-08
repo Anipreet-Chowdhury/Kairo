@@ -13,7 +13,8 @@ def test_lifespan_without_database(client: TestClient) -> None:
     assert client.app.state.engine is None
     assert client.app.state.session_factory is None
 
-def test_lifespan_with_dataset(monkeypatch: pytest.MonkeyPatch) -> None:
+
+def test_lifespan_with_database(monkeypatch: pytest.MonkeyPatch) -> None:
     mock_engine = MagicMock(spec=Engine)
     mock_factory = MagicMock(spec=sessionmaker)
 
@@ -29,8 +30,7 @@ def test_lifespan_with_dataset(monkeypatch: pytest.MonkeyPatch) -> None:
     )
 
     monkeypatch.setattr(
-        "app.core.lifespan.build_session_factory",
-        lambda settings: mock_factory
+        "app.core.lifespan.build_session_factory", lambda settings: mock_factory
     )
 
     with TestClient(app):
@@ -39,6 +39,7 @@ def test_lifespan_with_dataset(monkeypatch: pytest.MonkeyPatch) -> None:
         mock_engine.dispose.assert_not_called()
 
     mock_engine.dispose.assert_called_once()
+
 
 def test_lifespan_startup_failure(monkeypatch: pytest.MonkeyPatch) -> None:
     mock_engine = MagicMock(spec=Engine)
@@ -63,8 +64,10 @@ def test_lifespan_startup_failure(monkeypatch: pytest.MonkeyPatch) -> None:
         mock_factory_builder,
     )
 
-    with pytest.raises(RuntimeError, match="Session factory initialization failed"):
-        with TestClient(app):
-            pass
+    with (
+        pytest.raises(RuntimeError, match="Session factory initialization failed"),
+        TestClient(app),
+    ):
+        pass
 
     mock_engine.dispose.assert_called_once()

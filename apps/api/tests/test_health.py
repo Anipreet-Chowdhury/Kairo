@@ -25,28 +25,26 @@ def test_database_health_without_database(client: TestClient) -> None:
     assert response.status_code == 503
     assert response.json() == {"detail": "Database session factory is not initialized."}
 
-def test_database_health_success(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+
+def test_database_health_success(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
     mock_session = MagicMock(spec=Session)
 
-    monkeypatch.setitem(
-        client.app.dependency_overrides,
-        get_db,
-        lambda: mock_session
-    )
+    monkeypatch.setitem(client.app.dependency_overrides, get_db, lambda: mock_session)
 
     response = client.get("/health/db")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
-def test_database_health_failure(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+
+def test_database_health_failure(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
     mock_session = MagicMock(spec=Session)
     mock_session.execute.side_effect = SQLAlchemyError("Simulated failure")
 
-    monkeypatch.setitem(
-        client.app.dependency_overrides,
-        get_db,
-        lambda: mock_session
-    )
+    monkeypatch.setitem(client.app.dependency_overrides, get_db, lambda: mock_session)
 
     response = client.get("/health/db")
     assert response.status_code == 503
